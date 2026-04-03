@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, [Name2]! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#fff8f0;--peach:#ffb347;--rose:#ff6b8a;--blush:#ffd6e0;
+  --plum:#8b2252;--gold:#f4c430;--white:#ffffff;--dark:#2d1b2e;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28'%3E🌸%3C/text%3E%3C/svg%3E") 16 16, auto;
+}
+
+/* ===== FLOATING CONFETTI ===== */
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.confetti{position:absolute;top:-20px;border-radius:50%;animation:fall linear infinite;opacity:.7}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:.8}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* ===== FLOATING HEARTS BG ===== */
+.hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hb{position:absolute;font-size:20px;animation:floatHeart ease-in-out infinite;opacity:.15}
+@keyframes floatHeart{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-30px) rotate(10deg)}}
+
+/* ===== SECTIONS ===== */
+section{position:relative;z-index:1}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:40px 24px;
+  background:linear-gradient(160deg,#fff0f5 0%,#fff8f0 40%,#fff0e6 100%);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-200px;right:-200px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,107,138,.2),transparent 70%);
+  border-radius:50%;animation:pulse 4s ease-in-out infinite;
+}
+.hero::after{
+  content:'';position:absolute;
+  bottom:-150px;left:-150px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(255,179,71,.2),transparent 70%);
+  border-radius:50%;animation:pulse 5s ease-in-out infinite reverse;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+.from-tag{
+  display:inline-block;
+  background:var(--plum);color:white;
+  font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:6px 20px;border-radius:20px;
+  margin-bottom:24px;
+  animation:slideDown .8s ease both;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+.cake-emoji{
+  font-size:clamp(80px,15vw,120px);
+  display:block;
+  margin-bottom:16px;
+  animation:bounceCake 2s ease-in-out infinite, fadeIn .8s ease .2s both;
+  filter:drop-shadow(0 8px 24px rgba(255,107,138,.3));
+}
+@keyframes bounceCake{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+.hero-from{font-family:'Nunito',sans-serif;font-size:15px;color:var(--rose);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;animation:slideUp .8s ease .3s both}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,10vw,96px);
+  font-weight:700;line-height:1.05;
+  color:var(--plum);
+  margin-bottom:8px;
+  animation:slideUp .8s ease .4s both;
+}
+.hero h1 .name{color:var(--rose);font-style:italic}
+.hero-sub{
+  font-size:clamp(16px,3vw,22px);
+  color:#a06080;font-weight:300;
+  margin-bottom:40px;
+  animation:slideUp .8s ease .5s both;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.scroll-hint{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:13px;color:#c49ab0;letter-spacing:1px;
+  animation:slideUp .8s ease .8s both;
+}
+.scroll-arrow{font-size:20px;animation:bounce 1.5s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ===== MESSAGE SECTION ===== */
+.msg-section{
+  padding:80px 24px;
+  background:white;
+  position:relative;
+}
+.msg-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--rose),var(--peach),var(--gold),var(--rose));
+  background-size:200%;animation:shimmer 3s linear infinite;
+}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.msg-inner{max-width:700px;margin:0 auto;text-align:center}
+.section-tag{
+  display:inline-block;font-size:28px;margin-bottom:20px;
+  animation:spin 4s ease-in-out infinite;
+}
+@keyframes spin{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.msg-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,5vw,48px);font-weight:700;
+  color:var(--plum);margin-bottom:32px;line-height:1.2;
+}
+.msg-section h2 .name{color:var(--rose);font-style:italic}
+.letter-card{
+  background:linear-gradient(135deg,#fff5f8,#fff8f0);
+  border:1px solid var(--blush);
+  border-radius:24px;
+  padding:40px;
+  text-align:left;
+  position:relative;
+  box-shadow:0 8px 40px rgba(255,107,138,.08);
+}
+.letter-card::before{
+  content:'❝';
+  position:absolute;top:-20px;left:30px;
+  font-size:60px;color:var(--blush);
+  font-family:'Cormorant Garamond',serif;line-height:1;
+}
+.letter-card p{
+  font-size:clamp(15px,2.5vw,18px);
+  line-height:1.9;color:#5a3a4a;
+  font-weight:400;
+  margin-bottom:16px;
+}
+.letter-card p:last-child{margin-bottom:0}
+.letter-card .sign{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:22px;color:var(--rose);
+  margin-top:24px;text-align:right;
+}
+
+/* ===== PHOTOS SECTION ===== */
+.photos-section{
+  padding:80px 24px;
+  background:linear-gradient(135deg,#fff0f5,#fff8f0);
+}
+.photos-inner{max-width:900px;margin:0 auto;text-align:center}
+.photos-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,5vw,44px);font-weight:700;
+  color:var(--plum);margin-bottom:12px;
+}
+.photos-section .sub{font-size:15px;color:#a06080;margin-bottom:48px}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.photo-card{
+  border-radius:20px;overflow:hidden;
+  aspect-ratio:1;
+  position:relative;
+  background:linear-gradient(135deg,var(--blush),#ffe4f0);
+  border:2px solid rgba(255,107,138,.15);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;
+  transition:transform .3s ease;
+  cursor:pointer;
+}
+.photo-card:hover{transform:scale(1.03) rotate(1deg)}
+.photo-card:nth-child(2n):hover{transform:scale(1.03) rotate(-1deg)}
+.photo-card .ph-emoji{font-size:48px}
+.photo-card .ph-label{font-size:12px;color:#c490a8;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.photo-card .ph-sub{font-size:11px;color:#d4a0b8}
+
+/* ===== WISHES SECTION ===== */
+.wishes-section{
+  padding:80px 24px;
+  background:var(--plum);
+  position:relative;overflow:hidden;
+}
+.wishes-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(255,107,138,.2),transparent 60%),
+             radial-gradient(ellipse at 80% 50%,rgba(255,179,71,.15),transparent 60%);
+}
+.wishes-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.wishes-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,5vw,48px);font-weight:700;
+  color:white;margin-bottom:48px;
+}
+.wishes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.wish-card{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;padding:28px 20px;
+  text-align:center;
+  transition:all .3s ease;
+}
+.wish-card:hover{background:rgba(255,255,255,.18);transform:translateY(-4px)}
+.wish-icon{font-size:40px;margin-bottom:14px;display:block}
+.wish-card h3{font-size:16px;font-weight:700;color:white;margin-bottom:8px}
+.wish-card p{font-size:13px;color:rgba(255,255,255,.75);line-height:1.6}
+
+/* ===== COUNTDOWN / CAKE ANIMATION ===== */
+.cake-section{
+  padding:80px 24px;
+  background:white;
+  text-align:center;
+}
+.cake-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,5vw,44px);font-weight:700;
+  color:var(--plum);margin-bottom:12px;
+}
+.cake-section .sub{font-size:15px;color:#a06080;margin-bottom:48px}
+.big-cake{
+  font-size:clamp(80px,15vw,140px);
+  display:inline-block;
+  animation:bigBounce 2s ease-in-out infinite;
+  filter:drop-shadow(0 12px 32px rgba(255,107,138,.25));
+  cursor:pointer;
+}
+@keyframes bigBounce{0%,100%{transform:rotate(-5deg) scale(1)}25%{transform:rotate(5deg) scale(1.05)}75%{transform:rotate(-3deg) scale(.98)}}
+.candles-row{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.candle{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;transition:transform .2s;
+}
+.candle:hover{transform:scale(1.15)}
+.flame{font-size:20px;animation:flicker .5s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1) rotate(3deg)}}
+.candle-body{width:14px;height:40px;border-radius:4px 4px 2px 2px;position:relative}
+.c1{background:linear-gradient(180deg,#ff8fa3,#ff4d6d)}
+.c2{background:linear-gradient(180deg,#ffd166,#ffb300)}
+.c3{background:linear-gradient(180deg,#06d6a0,#0cb68a)}
+.c4{background:linear-gradient(180deg,#118ab2,#06789a)}
+.c5{background:linear-gradient(180deg,#9b5de5,#7b2fd4)}
+
+.blow-btn{
+  display:inline-block;
+  margin-top:40px;
+  background:linear-gradient(135deg,var(--rose),var(--peach));
+  color:white;border:none;border-radius:28px;
+  padding:16px 36px;font-size:16px;font-weight:700;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  transition:all .2s;
+  box-shadow:0 8px 24px rgba(255,107,138,.3);
+  letter-spacing:.5px;
+}
+.blow-btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,107,138,.4)}
+.blow-btn:active{transform:scale(.97)}
+.blown-msg{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,4vw,36px);
+  font-style:italic;color:var(--plum);
+  margin-top:24px;
+  opacity:0;transform:scale(.8);
+  transition:all .5s cubic-bezier(.175,.885,.32,1.275);
+}
+.blown-msg.show{opacity:1;transform:scale(1)}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:linear-gradient(135deg,#fff0f5,#fff8f0);
+  border-top:1px solid var(--blush);
+  padding:48px 24px;
+  text-align:center;
+}
+.footer .logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:700;color:var(--plum);
+  margin-bottom:8px;
+}
+.footer p{font-size:14px;color:#a06080;margin-bottom:16px}
+.footer .wishfy-tag{
+  display:inline-block;
+  background:var(--plum);color:white;
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:8px 20px;border-radius:20px;text-decoration:none;
+  transition:all .2s;
+}
+.footer .wishfy-tag:hover{background:var(--rose);transform:translateY(-2px)}
+
+/* BLOWING ANIMATION */
+.extinguished{animation:none !important;opacity:.3;filter:grayscale(1)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- FLOATING HEARTS BG -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- CONFETTI -->
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <span class="from-tag">💌 A Special Wish From [Name1]</span>
+  <span class="cake-emoji">🎂</span>
+  <div class="hero-from">wishing you the most beautiful day</div>
+  <h1>Happy Birthday,<br><span class="name">[Name2]!</span></h1>
+  <p class="hero-sub">May this year bring you everything your heart desires ✨</p>
+  <div class="scroll-hint">
+    <span>Scroll to see your surprise</span>
+    <span class="scroll-arrow">↓</span>
+  </div>
+</section>
+
+<!-- ===== MESSAGE ===== -->
+<section class="msg-section">
+  <div class="msg-inner reveal">
+    <span class="section-tag">💖</span>
+    <h2>A Letter For<br><span class="name">[Name2]</span></h2>
+    <div class="letter-card">
+      <p>Hey <strong>[Name2]</strong>,</p>
+      <p>On this very special day, I just want you to know how incredibly grateful I am to have you in my life. You bring so much joy, warmth, and laughter to everything around you — and the world is genuinely a better place because you're in it.</p>
+      <p>I hope this birthday is as amazing as you are — filled with love, good food, even better memories, and all the things that make your heart happy. You deserve every bit of happiness coming your way.</p>
+      <p>Here's to another year of adventures, growth, and making unforgettable memories together! 🎉</p>
+      <div class="sign">With all my love, [Name1] 🌸</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHOTOS ===== -->
+<section class="photos-section">
+  <div class="photos-inner reveal">
+    <h2>Our Memories 📸</h2>
+    <p class="sub">Every moment with you is a treasure — [Name1] & [Name2]</p>
+    <div class="photo-grid">
+      <div class="photo-card">
+        <div class="ph-emoji">🌟</div>
+        <div class="ph-label">Memory 1</div>
+        <div class="ph-sub">Your photos here</div>
+      </div>
+      <div class="photo-card" style="background:linear-gradient(135deg,#ffe8d6,#ffd6e0)">
+        <div class="ph-emoji">💫</div>
+        <div class="ph-label">Memory 2</div>
+        <div class="ph-sub">Your photos here</div>
+      </div>
+      <div class="photo-card" style="background:linear-gradient(135deg,#e8f4fd,#ddf4e8)">
+        <div class="ph-emoji">🎊</div>
+        <div class="ph-label">Memory 3</div>
+        <div class="ph-sub">Your photos here</div>
+      </div>
+      <div class="photo-card" style="background:linear-gradient(135deg,#f4e8ff,#ffe8f4)">
+        <div class="ph-emoji">🎵</div>
+        <div class="ph-label">Memory 4</div>
+        <div class="ph-sub">Your photos here</div>
+      </div>
+      <div class="photo-card" style="background:linear-gradient(135deg,#fff4e8,#e8fff4)">
+        <div class="ph-emoji">🌈</div>
+        <div class="ph-label">Memory 5</div>
+        <div class="ph-sub">Your photos here</div>
+      </div>
+      <div class="photo-card" style="background:linear-gradient(135deg,#e8e8ff,#ffe8e8)">
+        <div class="ph-emoji">❤️</div>
+        <div class="ph-label">Memory 6</div>
+        <div class="ph-sub">Your photos here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WISHES ===== -->
+<section class="wishes-section">
+  <div class="wishes-inner reveal">
+    <h2>My Wishes For You 🌠</h2>
+    <div class="wishes-grid">
+      <div class="wish-card">
+        <span class="wish-icon">💪</span>
+        <h3>Good Health</h3>
+        <p>May you always be healthy, energetic, and glowing with happiness.</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">🌟</span>
+        <h3>Great Success</h3>
+        <p>May every dream you chase turn into your biggest achievement.</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">😂</span>
+        <h3>Endless Joy</h3>
+        <p>May laughter and love surround you every single day of this year.</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">✈️</span>
+        <h3>New Adventures</h3>
+        <p>May this year take you to places and moments you've always dreamed of.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAKE BLOWING ===== -->
+<section class="cake-section">
+  <div class="reveal">
+    <h2>Make a Wish! 🕯️</h2>
+    <p class="sub">Click to blow the candles — [Name2]'s turn!</p>
+    <div class="big-cake" id="bigCake" onclick="shakeCake()">🎂</div>
+    <div class="candles-row" id="candlesRow">
+      <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span><div class="candle-body c1"></div></div>
+      <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span><div class="candle-body c2"></div></div>
+      <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span><div class="candle-body c3"></div></div>
+      <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span><div class="candle-body c4"></div></div>
+      <div class="candle" onclick="blowCandle(this)"><span class="flame">🔥</span><div class="candle-body c5"></div></div>
+    </div>
+    <div><button class="blow-btn" id="blowAllBtn" onclick="blowAll()">💨 Blow All Candles!</button></div>
+    <div class="blown-msg" id="blownMsg">🎉 Wish granted! Happy Birthday [Name2]! 🎊</div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="logo">🎂 [Name2]'s Special Day</div>
+  <p>Made with love by [Name1] 💖<br>Powered by</p>
+  <a href="#" class="wishfy-tag">✦ WISHFY</a>
+</footer>
+
+<script>
+// ===== FLOATING HEARTS =====
+const hb = document.getElementById('heartsBg');
+['💖','🌸','✨','💫','🎀','🎊','💕','⭐'].forEach((em,i) => {
+  const el = document.createElement('div');
+  el.className = 'hb';
+  el.textContent = em;
+  el.style.cssText = `left:${5+i*13}%;top:${10+Math.random()*80}%;animation-duration:${4+Math.random()*4}s;animation-delay:${Math.random()*3}s;font-size:${16+Math.random()*20}px`;
+  hb.appendChild(el);
+});
+
+// ===== CONFETTI =====
+const cw = document.getElementById('confettiWrap');
+const colors = ['#ff6b8a','#ffb347','#f4c430','#8b2252','#ffd6e0','#ff8fa3'];
+for(let i=0;i<40;i++){
+  const el=document.createElement('div');
+  el.className='confetti';
+  const size=6+Math.random()*10;
+  el.style.cssText=`
+    left:${Math.random()*100}%;
+    width:${size}px;height:${size}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${4+Math.random()*6}s;
+    animation-delay:${Math.random()*5}s;
+    border-radius:${Math.random()>.5?'50%':'2px'};
+  `;
+  cw.appendChild(el);
+}
+
+// ===== SCROLL REVEAL =====
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible')});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ===== CAKE SHAKE =====
+function shakeCake(){
+  const c=document.getElementById('bigCake');
+  c.style.animation='none';
+  c.style.transform='scale(1.3) rotate(15deg)';
+  setTimeout(()=>{c.style.transform='';c.style.animation='bigBounce 2s ease-in-out infinite';},300);
+  burst();
+}
+
+// ===== CANDLES =====
+let blown=0;
+function blowCandle(el){
+  el.querySelector('.flame').textContent='💨';
+  el.querySelector('.flame').style.animation='none';
+  el.classList.add('extinguished');
+  blown++;
+  if(blown>=5) showWish();
+}
+function blowAll(){
+  document.querySelectorAll('.candle').forEach(c=>{
+    c.querySelector('.flame').textContent='💨';
+    c.querySelector('.flame').style.animation='none';
+    c.classList.add('extinguished');
+  });
+  blown=5;
+  document.getElementById('blowAllBtn').style.display='none';
+  setTimeout(()=>showWish(),300);
+}
+function showWish(){
+  document.getElementById('blowAllBtn').style.display='none';
+  document.getElementById('blownMsg').classList.add('show');
+  burst();burst();
+  setTimeout(()=>burst(),500);
+}
+
+// ===== CONFETTI BURST =====
+function burst(){
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.style.cssText=`
+      position:fixed;z-index:9999;pointer-events:none;
+      left:${30+Math.random()*40}%;top:${30+Math.random()*20}%;
+      font-size:${20+Math.random()*20}px;
+      animation:burstAnim .8s ease forwards;
+    `;
+    const emojis=['🎉','🎊','✨','💖','🌟','🎀'];
+    p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1000);
+  }
+}
+const style=document.createElement('style');
+style.textContent=`@keyframes burstAnim{0%{transform:scale(0) translateY(0);opacity:1}100%{transform:scale(1.5) translateY(-${60+Math.random()*60}px);opacity:0}}`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
